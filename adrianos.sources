@@ -1,0 +1,6 @@
+# AdrianOS update source: goes in /etc/apt/sources.list.d/adrianos.sources
+Types: deb
+URIs: https://drew0590.github.io/adrian-os
+Suites: resolute
+Components: main
+Signed-By: /usr/share/keyrings/adrianos-archive-keyring.gpg

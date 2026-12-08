@@ -1,0 +1,136 @@
+Package: adrianos
+Version: 1.0.0
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Installed-Size: 24
+Depends: adrianos-branding (= 1.0.0), adrianos-settings (= 1.0.0), adrianos-themes (= 1.0.0), adrianos-welcome (= 1.0.0), adrianos-keyring (= 1.0.0), xubuntu-desktop-minimal
+Recommends: adrianos-grub-theme (= 1.0.0), xubuntu-desktop, firefox, fonts-noto-color-emoji, libcanberra-gtk3-module
+Filename: pool/main/a/adrianos/adrianos_1.0.0_all.deb
+Size: 1240
+MD5sum: 0658ef9824bd635c5fc954f2956090d4
+SHA1: e087d70ae57fca7586410b261730dd7450d1d77e
+SHA256: d1181b264c02445efe495516b79d031c07021851a4dd49b90a33462483df4ee1
+Section: metapackages
+Priority: optional
+Description: AdrianOS (built on Xubuntu)
+ Installing this package turns an Xubuntu or Ubuntu system into AdrianOS:
+ boot screen, login screen, desktop session, theme, icons, sounds, boot
+ menu, the Welcome and About apps, and the AdrianOS update key.
+ .
+ Removing it does not remove the parts; remove adrianos-branding,
+ adrianos-settings, adrianos-themes, adrianos-welcome and
+ adrianos-grub-theme to go back to plain Xubuntu.
+
+Package: adrianos-branding
+Version: 1.0.0
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Installed-Size: 1208
+Depends: plymouth, plymouth-theme-spinner, base-files
+Filename: pool/main/a/adrianos/adrianos-branding_1.0.0_all.deb
+Size: 391520
+MD5sum: 25e00a20ec3c0f953987a1046e971e3d
+SHA1: f3995d2cd882d22586742ec611840d8299898c1b
+SHA256: 4c3c959902410ca052a5a1bd6cfbcd3259ac5a0522ba53c47342000ba0faef86
+Section: misc
+Priority: optional
+Description: AdrianOS boot screen, artwork and system name
+ The core look of AdrianOS: the navy-and-pink boot splash, the Adrian
+ wallpaper and login backgrounds, the heart-shaped peach icon, and the
+ "AdrianOS (built on Xubuntu)" system name. The system still identifies
+ itself to software as Ubuntu, so apps and updates keep working.
+
+Package: adrianos-grub-theme
+Version: 1.0.0
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Installed-Size: 2676
+Depends: grub-common
+Filename: pool/main/a/adrianos/adrianos-grub-theme_1.0.0_all.deb
+Size: 747892
+MD5sum: 62f0041ebd2af751f6c6ab56fb535a26
+SHA1: 85bf7e04de0053b462d0992d408719ec51570e4c
+SHA256: 8dbb1648d0b04e31baca2b9f65126daa8d4fba53de6a559f0a4a1b3d3d94d510
+Section: admin
+Priority: optional
+Description: AdrianOS boot menu theme
+ A navy-and-pink GRUB menu with the AdrianOS peach, and the name
+ "AdrianOS" on the boot menu entries. The menu only appears if your
+ computer is set to show it (hold Shift or Esc while starting).
+
+Package: adrianos-keyring
+Version: 1.0.0
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Installed-Size: 48
+Filename: pool/main/a/adrianos/adrianos-keyring_1.0.0_all.deb
+Size: 2556
+MD5sum: a73793a14b30d33e84727cd6ec68859d
+SHA1: 10998d523bbbfa005cba28b4e687eab2a2c3c2f5
+SHA256: caafce93ef2cd2d28570e900068939e525e5074e624100b6cc034f9bdbeb8a73
+Section: misc
+Priority: optional
+Description: AdrianOS package signing key and update source
+ The public key apt uses to check that AdrianOS updates really come from
+ the AdrianOS package archive, and the address AdrianOS updates come from
+ (https://drew0590.github.io/adrian-os).
+
+Package: adrianos-settings
+Version: 1.0.0
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Installed-Size: 116
+Depends: adrianos-branding (= 1.0.0), adrianos-themes (= 1.0.0), xubuntu-default-settings, lightdm-gtk-greeter, xfdesktop4
+Filename: pool/main/a/adrianos/adrianos-settings_1.0.0_all.deb
+Size: 5644
+MD5sum: 5a9c8220b2e029a874b4c9eec8dbe831
+SHA1: f98aa0abebef46956a2729897dd392caf4816de6
+SHA256: bd8a5315e50662edafec87a77d028b8c54aede145b66aea39cff717bcdf9013b
+Section: x11
+Priority: optional
+Description: AdrianOS desktop defaults
+ Adds the "AdrianOS" desktop session (Xfce with the Xubuntu defaults
+ underneath) and makes it the default at the login screen. New accounts
+ start with the AdrianOS theme, icons, sounds, wallpaper and peach menu
+ button. Existing accounts keep their own settings; run
+ "adrianos-apply-look" or the Welcome app to switch them over.
+
+Package: adrianos-themes
+Version: 1.0.0
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Installed-Size: 5924
+Depends: gtk2-engines-murrine | gtk2-engines-pixbuf, elementary-xfce-icon-theme, sound-theme-freedesktop, adrianos-branding (= 1.0.0)
+Recommends: libcanberra-gtk3-module
+Filename: pool/main/a/adrianos/adrianos-themes_1.0.0_all.deb
+Size: 794040
+MD5sum: cc70205ed829f5bd4a8c39fc3325814f
+SHA1: c2d85d896b9fc467532377155631da64cc35b7a3
+SHA256: 651576d5aea6dc342976a913fc078524c25ade43ab4b8f92aa68ed623bb493e5
+Section: x11
+Priority: optional
+Description: AdrianOS window theme, icons and sounds
+ The "AdrianOS" GTK and window-border theme (Greybird recoloured with the
+ AdrianOS pink and peach), the "AdrianOS" icon theme (elementary Xfce with
+ the peach as the system logo and menu icon) and the "adrianos" sound theme
+ of soft chimes.
+
+Package: adrianos-welcome
+Version: 1.0.0
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Installed-Size: 76
+Depends: python3, python3-gi, gir1.2-gtk-3.0, xfconf, adrianos-branding (= 1.0.0), adrianos-themes (= 1.0.0)
+Filename: pool/main/a/adrianos/adrianos-welcome_1.0.0_all.deb
+Size: 6108
+MD5sum: ffe4a26e7b8da85a2bbd2f883d6a97c1
+SHA1: 0a3587794a62d3526074d61653a47448100e26dd
+SHA256: afb63a72e732719e43b379dc9042c1d0e3642897c983dd1395837f3f2973046a
+Section: x11
+Priority: optional
+Description: AdrianOS Welcome and About apps
+ "Welcome to AdrianOS" opens the first time you log in. It can give an
+ existing account the AdrianOS look (and undo it). "About AdrianOS" shows
+ the version and what the computer has inside. Also provides the
+ adrianos-apply-look command.
+
