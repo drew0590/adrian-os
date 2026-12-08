@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+  rm -f /usr/share/icons/AdrianOS/icon-theme.cache
+  rmdir /usr/share/icons/AdrianOS 2>/dev/null || true
+fi
+exit 0

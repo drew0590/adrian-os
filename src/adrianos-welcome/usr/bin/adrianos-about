@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""About AdrianOS: version and hardware summary."""
+import os
+import platform
+import shutil
+import subprocess
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk, GdkPixbuf, GLib  # noqa: E402
+
+PEACH = "/usr/share/icons/hicolor/256x256/apps/adrian-peach.png"
+
+
+def read(path, default=""):
+    try:
+        return open(path).read().strip()
+    except OSError:
+        return default
+
+
+def os_release(path):
+    d = {}
+    for line in read(path).splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            d[k] = v.strip().strip('"')
+    return d
+
+
+def gib(n):
+    return "%.1f GB" % (n / 1024 ** 3)
+
+
+def details():
+    base = os_release("/usr/lib/os-release.ubuntu") or os_release("/usr/lib/os-release")
+    cpu = ""
+    for line in read("/proc/cpuinfo").splitlines():
+        if line.startswith("model name"):
+            cpu = " ".join(line.split(":", 1)[1].split())
+            break
+    cores = os.cpu_count() or 0
+    mem = 0
+    for line in read("/proc/meminfo").splitlines():
+        if line.startswith("MemTotal:"):
+            mem = int(line.split()[1]) * 1024
+    du = shutil.disk_usage("/")
+    xfce = ""
+    try:
+        out = subprocess.run(["xfce4-session", "--version"], capture_output=True, text=True, timeout=3).stdout
+        xfce = out.split("(", 1)[0].replace("xfce4-session", "").strip() or out.split()[1]
+    except Exception:
+        pass
+    model = read("/sys/class/dmi/id/product_name")
+    vendor = read("/sys/class/dmi/id/sys_vendor")
+    return [
+        ("AdrianOS", read("/usr/share/adrianos/version", "unknown")),
+        ("Built on", "Xubuntu " + base.get("VERSION", base.get("VERSION_ID", ""))),
+        ("Desktop", ("Xfce " + xfce).strip()),
+        ("Computer", (vendor + " " + model).strip() or "Unknown"),
+        ("Processor", ("%s (%d threads)" % (cpu, cores)) if cpu else "%d threads" % cores),
+        ("Memory", gib(mem)),
+        ("Disk", "%s free of %s" % (gib(du.free), gib(du.total))),
+        ("Kernel", platform.release()),
+    ]
+
+
+class About(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="About AdrianOS")
+        self.set_default_size(460, -1)
+        self.set_resizable(False)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.set_icon_name("adrianos-about")
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin=22)
+        self.add(box)
+        try:
+            box.pack_start(Gtk.Image.new_from_pixbuf(
+                GdkPixbuf.Pixbuf.new_from_file_at_size(PEACH, 112, 112)), False, False, 0)
+        except GLib.Error:
+            pass
+        name = Gtk.Label()
+        name.set_markup('<span size="xx-large" weight="bold" foreground="#e63186">AdrianOS</span>')
+        box.pack_start(name, False, False, 0)
+        self.rows = details()
+        grid = Gtk.Grid(column_spacing=16, row_spacing=6, margin_top=8, halign=Gtk.Align.CENTER)
+        for i, (k, v) in enumerate(self.rows):
+            kl = Gtk.Label(label=k, xalign=1)
+            kl.get_style_context().add_class("dim-label")
+            vl = Gtk.Label(label=v, xalign=0, selectable=True, wrap=True, max_width_chars=40)
+            grid.attach(kl, 0, i, 1, 1)
+            grid.attach(vl, 1, i, 1, 1)
+        box.pack_start(grid, False, False, 0)
+        btns = Gtk.Box(spacing=8, halign=Gtk.Align.END, margin_top=10)
+        copy = Gtk.Button(label="Copy details")
+        copy.connect("clicked", self.on_copy)
+        close = Gtk.Button(label="Close")
+        close.connect("clicked", lambda *_: self.destroy())
+        btns.pack_start(copy, False, False, 0)
+        btns.pack_start(close, False, False, 0)
+        box.pack_start(btns, False, False, 0)
+        self.connect("destroy", Gtk.main_quit)
+
+    def on_copy(self, *_):
+        text = "\n".join("%s: %s" % kv for kv in self.rows)
+        Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD).set_text(text, -1)
+
+
+if __name__ == "__main__":
+    About().show_all()
+    Gtk.main()

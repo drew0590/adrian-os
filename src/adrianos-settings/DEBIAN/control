@@ -1,0 +1,13 @@
+Package: adrianos-settings
+Version: @VERSION@
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Section: x11
+Priority: optional
+Depends: adrianos-branding (= @VERSION@), adrianos-themes (= @VERSION@), xubuntu-default-settings, lightdm-gtk-greeter, xfdesktop4
+Description: AdrianOS desktop defaults
+ Adds the "AdrianOS" desktop session (Xfce with the Xubuntu defaults
+ underneath) and makes it the default at the login screen. New accounts
+ start with the AdrianOS theme, icons, sounds, wallpaper and peach menu
+ button. Existing accounts keep their own settings; run
+ "adrianos-apply-look" or the Welcome app to switch them over.

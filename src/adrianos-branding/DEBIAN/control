@@ -1,0 +1,12 @@
+Package: adrianos-branding
+Version: @VERSION@
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Section: misc
+Priority: optional
+Depends: plymouth, plymouth-theme-spinner, base-files
+Description: AdrianOS boot screen, artwork and system name
+ The core look of AdrianOS: the navy-and-pink boot splash, the Adrian
+ wallpaper and login backgrounds, the heart-shaped peach icon, and the
+ "AdrianOS (built on Xubuntu)" system name. The system still identifies
+ itself to software as Ubuntu, so apps and updates keep working.

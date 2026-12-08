@@ -1,0 +1,13 @@
+Package: adrianos-themes
+Version: @VERSION@
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Section: x11
+Priority: optional
+Depends: gtk2-engines-murrine | gtk2-engines-pixbuf, elementary-xfce-icon-theme, sound-theme-freedesktop, adrianos-branding (= @VERSION@)
+Recommends: libcanberra-gtk3-module
+Description: AdrianOS window theme, icons and sounds
+ The "AdrianOS" GTK and window-border theme (Greybird recoloured with the
+ AdrianOS pink and peach), the "AdrianOS" icon theme (elementary Xfce with
+ the peach as the system logo and menu icon) and the "adrianos" sound theme
+ of soft chimes.

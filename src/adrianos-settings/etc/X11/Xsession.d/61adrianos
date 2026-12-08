@@ -1,0 +1,17 @@
+# This file is sourced by Xsession(5), not executed.
+# The AdrianOS session is Xubuntu underneath: AdrianOS defaults first, then Xubuntu's, then Xfce's.
+if [ "$DESKTOP_SESSION" = adrianos ]; then
+  case ":$XDG_CONFIG_DIRS:" in
+    *:/etc/xdg/xdg-xubuntu:*) ;;
+    *) XDG_CONFIG_DIRS="$(printf '%s' "$XDG_CONFIG_DIRS" | sed 's|/etc/xdg/xdg-adrianos|/etc/xdg/xdg-adrianos:/etc/xdg/xdg-xubuntu|')" ;;
+  esac
+  case ":$XDG_CONFIG_DIRS:" in
+    *:/etc/xdg/xdg-adrianos:*) ;;
+    *) XDG_CONFIG_DIRS="/etc/xdg/xdg-adrianos:/etc/xdg/xdg-xubuntu:${XDG_CONFIG_DIRS:-/etc/xdg}" ;;
+  esac
+  export XDG_CONFIG_DIRS
+  # Same environment Xubuntu sets for its own session.
+  export GTK_OVERLAY_SCROLLING=0
+  export QT_QPA_PLATFORMTHEME=gtk2
+  export CLUTTER_BACKEND=x11
+fi

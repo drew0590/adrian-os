@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=About AdrianOS
+Comment=Version and information about this computer
+Exec=adrianos-about
+Icon=adrianos-about
+Terminal=false
+Categories=System;Settings;

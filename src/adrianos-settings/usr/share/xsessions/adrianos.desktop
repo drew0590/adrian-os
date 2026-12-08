@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Name=AdrianOS
+Comment=The AdrianOS desktop (Xfce)
+Exec=startxfce4
+Icon=adrian-peach
+Type=Application
+DesktopNames=XFCE

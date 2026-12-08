@@ -1,0 +1,10 @@
+Package: adrianos-keyring
+Version: @VERSION@
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Section: misc
+Priority: optional
+Description: AdrianOS package signing key and update source
+ The public key apt uses to check that AdrianOS updates really come from
+ the AdrianOS package archive, and the address AdrianOS updates come from
+ (https://drew0590.github.io/adrian-os).

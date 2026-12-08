@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Welcome to AdrianOS."""
+import os
+import subprocess
+import sys
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, GdkPixbuf, GLib  # noqa: E402
+
+CONF = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "adrianos")
+DONE = os.path.join(CONF, "welcome-done")
+PEACH = "/usr/share/icons/hicolor/256x256/apps/adrian-peach.png"
+CSS = b"""
+.adrian-header { background-color: #12172e; padding: 24px; }
+.adrian-title { color: #f06aa8; font-size: 26px; font-weight: bold; }
+.adrian-sub { color: #b8bdd9; }
+.adrian-card { padding: 6px 4px; }
+"""
+
+
+def version():
+    try:
+        return open("/usr/share/adrianos/version").read().strip()
+    except OSError:
+        return ""
+
+
+def live_session():
+    try:
+        return "boot=casper" in open("/proc/cmdline").read()
+    except OSError:
+        return False
+
+
+class Welcome(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="Welcome to AdrianOS")
+        self.set_default_size(620, 520)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.set_icon_name("adrianos-welcome")
+        prov = Gtk.CssProvider()
+        prov.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(self.get_screen(), prov, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.add(box)
+
+        header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18)
+        header.get_style_context().add_class("adrian-header")
+        try:
+            header.pack_start(Gtk.Image.new_from_pixbuf(
+                GdkPixbuf.Pixbuf.new_from_file_at_size(PEACH, 96, 96)), False, False, 0)
+        except GLib.Error:
+            pass
+        t = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER)
+        title = Gtk.Label(label="Welcome to AdrianOS", xalign=0)
+        title.get_style_context().add_class("adrian-title")
+        sub = Gtk.Label(label=("Version %s · built on Xubuntu" % version()).replace("Version  · ", ""), xalign=0)
+        sub.get_style_context().add_class("adrian-sub")
+        t.pack_start(title, False, False, 0)
+        t.pack_start(sub, False, False, 0)
+        header.pack_start(t, True, True, 0)
+        box.pack_start(header, False, False, 0)
+
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, margin=20)
+        box.pack_start(body, True, True, 0)
+
+        if live_session():
+            note = Gtk.Label(xalign=0, wrap=True)
+            note.set_markup("<b>You're trying AdrianOS from a USB stick.</b> Nothing on this computer has changed. "
+                            "To put AdrianOS on this computer, use the <b>Install</b> icon on the desktop.")
+            body.pack_start(note, False, False, 0)
+
+        self.status = Gtk.Label(xalign=0, wrap=True)
+        rows = [
+            ("Give my account the AdrianOS look",
+             "Theme, icons, chimes, wallpaper and the peach menu button.", self.on_apply),
+            ("Put my old look back", "Undo the button above.", self.on_undo),
+            ("About AdrianOS", "Version, and what's inside this computer.", lambda *_: self.spawn(["adrianos-about"])),
+            ("Settings", "Display, keyboard, Wi-Fi, appearance and more.",
+             lambda *_: self.spawn(["xfce4-settings-manager"])),
+        ]
+        for label, desc, cb in rows:
+            r = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            r.get_style_context().add_class("adrian-card")
+            b = Gtk.Button(label=label)
+            b.set_size_request(270, -1)
+            b.connect("clicked", cb)
+            r.pack_start(b, False, False, 0)
+            d = Gtk.Label(label=desc, xalign=0, wrap=True)
+            d.get_style_context().add_class("dim-label")
+            r.pack_start(d, True, True, 0)
+            body.pack_start(r, False, False, 0)
+        body.pack_start(self.status, False, False, 6)
+
+        foot = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, margin=14)
+        self.again = Gtk.CheckButton(label="Show this when I log in")
+        self.again.set_active(not os.path.exists(DONE) and "--first-run" not in sys.argv)
+        foot.pack_start(self.again, False, False, 0)
+        close = Gtk.Button(label="Close")
+        close.connect("clicked", lambda *_: self.close())
+        foot.pack_end(close, False, False, 0)
+        box.pack_end(foot, False, False, 0)
+        self.connect("delete-event", self.on_close)
+
+    def spawn(self, argv):
+        try:
+            subprocess.Popen(argv)
+        except OSError as e:
+            self.status.set_text("Couldn't open %s: %s" % (argv[0], e.strerror))
+
+    def run_look(self, args):
+        p = subprocess.run(["adrianos-apply-look"] + args, capture_output=True, text=True)
+        out = (p.stdout + p.stderr).strip().splitlines()
+        self.status.set_text(out[-1] if out else "")
+
+    def on_apply(self, *_):
+        self.run_look([])
+
+    def on_undo(self, *_):
+        self.run_look(["--undo"])
+
+    def on_close(self, *_):
+        os.makedirs(CONF, exist_ok=True)
+        if self.again.get_active():
+            if os.path.exists(DONE):
+                os.remove(DONE)
+        else:
+            open(DONE, "w").close()
+        Gtk.main_quit()
+        return False
+
+
+def main():
+    if "--first-run" in sys.argv and os.path.exists(DONE):
+        return
+    w = Welcome()
+    w.show_all()
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

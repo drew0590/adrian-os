@@ -1,0 +1,11 @@
+Package: adrianos-grub-theme
+Version: @VERSION@
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Section: admin
+Priority: optional
+Depends: grub-common
+Description: AdrianOS boot menu theme
+ A navy-and-pink GRUB menu with the AdrianOS peach, and the name
+ "AdrianOS" on the boot menu entries. The menu only appears if your
+ computer is set to show it (hold Shift or Esc while starting).

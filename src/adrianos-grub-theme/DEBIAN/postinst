@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+# GRUB reads its theme from /boot, which it can always reach, even when the
+# main disk is encrypted. Keep a copy there.
+if [ "$1" = configure ]; then
+  rm -rf /boot/grub/themes/adrianos
+  mkdir -p /boot/grub/themes
+  cp -r /usr/share/grub/themes/adrianos /boot/grub/themes/adrianos
+  if command -v update-grub >/dev/null 2>&1 && [ -z "${ADRIANOS_NO_GRUB_UPDATE:-}" ] && [ -e /boot/grub/grub.cfg ]; then
+    update-grub || true
+  fi
+fi
+exit 0

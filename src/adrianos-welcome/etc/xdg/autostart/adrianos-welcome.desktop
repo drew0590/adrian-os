@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Welcome to AdrianOS
+Comment=Shows the AdrianOS welcome window the first time you log in
+Exec=adrianos-welcome --first-run
+Icon=adrianos-welcome
+Terminal=false
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-Delay=3

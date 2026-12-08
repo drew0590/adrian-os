@@ -1,0 +1,16 @@
+Package: adrianos
+Version: @VERSION@
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Section: metapackages
+Priority: optional
+Depends: adrianos-branding (= @VERSION@), adrianos-settings (= @VERSION@), adrianos-themes (= @VERSION@), adrianos-welcome (= @VERSION@), adrianos-keyring (= @VERSION@), xubuntu-desktop-minimal
+Recommends: adrianos-grub-theme (= @VERSION@), xubuntu-desktop, firefox, fonts-noto-color-emoji, libcanberra-gtk3-module
+Description: AdrianOS (built on Xubuntu)
+ Installing this package turns an Xubuntu or Ubuntu system into AdrianOS:
+ boot screen, login screen, desktop session, theme, icons, sounds, boot
+ menu, the Welcome and About apps, and the AdrianOS update key.
+ .
+ Removing it does not remove the parts; remove adrianos-branding,
+ adrianos-settings, adrianos-themes, adrianos-welcome and
+ adrianos-grub-theme to go back to plain Xubuntu.

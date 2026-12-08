@@ -1,0 +1,8 @@
+# Never publish the private signing key
+keys/
+# Generated
+build/
+out/
+iso-work/
+__pycache__/
+*.iso

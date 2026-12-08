@@ -1,0 +1,12 @@
+Package: adrianos-welcome
+Version: @VERSION@
+Architecture: all
+Maintainer: AdrianOS Team <team@adrianos.invalid>
+Section: x11
+Priority: optional
+Depends: python3, python3-gi, gir1.2-gtk-3.0, xfconf, adrianos-branding (= @VERSION@), adrianos-themes (= @VERSION@)
+Description: AdrianOS Welcome and About apps
+ "Welcome to AdrianOS" opens the first time you log in. It can give an
+ existing account the AdrianOS look (and undo it). "About AdrianOS" shows
+ the version and what the computer has inside. Also provides the
+ adrianos-apply-look command.

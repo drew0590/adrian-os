@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+case "$1" in
+  remove|abort-install|disappear)
+    dpkg-divert --package adrianos-settings --remove --rename \
+      --divert /usr/share/xfce4/backdrops/xubuntu-wallpaper.png.xubuntu \
+      /usr/share/xfce4/backdrops/xubuntu-wallpaper.png
+    ;;
+esac
+exit 0

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Welcome to AdrianOS
+Comment=Get started with AdrianOS
+Exec=adrianos-welcome
+Icon=adrianos-welcome
+Terminal=false
+Categories=System;Settings;

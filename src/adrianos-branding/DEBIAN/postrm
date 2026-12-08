@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+case "$1" in
+  remove|abort-install|disappear)
+    dpkg-divert --package adrianos-branding --remove --rename \
+      --divert /usr/lib/os-release.ubuntu /usr/lib/os-release
+    if [ -f /etc/default/grub.d/98-adrianos-splash.cfg ]; then
+      rm -f /etc/default/grub.d/98-adrianos-splash.cfg
+      command -v update-grub >/dev/null 2>&1 && update-grub || true
+    fi
+    if command -v update-initramfs >/dev/null 2>&1; then update-initramfs -u || true; fi
+    ;;
+  abort-upgrade)
+    ;;
+esac
+exit 0

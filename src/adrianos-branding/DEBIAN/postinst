@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+THEME=/usr/share/plymouth/themes/adrian/adrian.plymouth
+case "$1" in
+  configure)
+    # /etc/os-release should be Ubuntu's normal link to /usr/lib/os-release.
+    # The old Adrian theme script replaced it with a plain file; put the link back.
+    if [ ! -L /etc/os-release ]; then
+      rm -f /etc/os-release
+      ln -s ../usr/lib/os-release /etc/os-release
+    fi
+
+    # Boot splash
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$THEME" 150
+    update-alternatives --set default.plymouth "$THEME"
+
+    # Make sure the computer starts with the splash turned on.
+    if [ -f /etc/default/grub ] && ! grep -qs 'splash' /etc/default/grub /etc/default/grub.d/*.cfg 2>/dev/null; then
+      mkdir -p /etc/default/grub.d
+      printf '# Added by adrianos-branding: show the boot splash.\nGRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT quiet splash"\n' \
+        > /etc/default/grub.d/98-adrianos-splash.cfg
+      if command -v update-grub >/dev/null 2>&1 && [ -z "${ADRIANOS_NO_GRUB_UPDATE:-}" ]; then update-grub || true; fi
+    fi
+
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+      gtk-update-icon-cache -q -f -t /usr/share/icons/hicolor || true
+    fi
+    if command -v update-initramfs >/dev/null 2>&1 && [ -z "${ADRIANOS_NO_INITRAMFS:-}" ]; then
+      update-initramfs -u || true
+    fi
+    ;;
+esac
+exit 0

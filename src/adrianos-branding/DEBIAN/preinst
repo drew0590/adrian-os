@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# Take over the system name file. Ubuntu's copy is kept beside it as os-release.ubuntu,
+# and base-files updates go there instead of overwriting AdrianOS's.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+  dpkg-divert --package adrianos-branding --add --rename \
+    --divert /usr/lib/os-release.ubuntu /usr/lib/os-release
+fi
+exit 0

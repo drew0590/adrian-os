@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+# The AdrianOS wallpaper becomes the system default wallpaper.
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+  dpkg-divert --package adrianos-settings --add --rename \
+    --divert /usr/share/xfce4/backdrops/xubuntu-wallpaper.png.xubuntu \
+    /usr/share/xfce4/backdrops/xubuntu-wallpaper.png
+fi
+exit 0
