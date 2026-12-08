@@ -5,7 +5,9 @@ set -Eeuo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO="$ROOT/out/repo"
 [ -f "$REPO/dists/resolute/InRelease" ] || { echo "Run tools/build-repo.sh first."; exit 1; }
-[ ! -e "$REPO/../../keys" ] || ! find "$REPO" -path '*gnupg*' | grep -q . || { echo "Refusing: key material in out/repo"; exit 1; }
+if find "$REPO" \( -path '*gnupg*' -o -name '*.kbx' -o -name '*.key' -o -name 'private-keys*' \) | grep -q .; then
+  echo "Refusing to publish: something that looks like private key material is in out/repo"; exit 1
+fi
 W="$(mktemp -d)"; trap 'rm -rf "$W"' EXIT
 cp -r "$REPO/." "$W/"
 touch "$W/.nojekyll"
